@@ -1,0 +1,12 @@
+import sqlite3
+import pandas as pd
+
+conn = sqlite3.connect('DadosEnem.db')
+
+query = "SELECT NU_INSCRICAO, NU_ANO, TP_SEXO, TP_FAIXA_ETARIA FROM enems LIMIT 100"
+
+# Carregando os resultados da consulta diretamente em um DataFrame do Pandas
+df = pd.read_sql_query(query, conn)
+
+# Fechando a conexão com o banco de dados
+conn.close()
